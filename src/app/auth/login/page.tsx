@@ -32,6 +32,8 @@ export default function LoginPage() {
         router.push('/student/home');
       } else if (response.user.role === UserRole.Teacher) {
         router.push('/teacher/home');
+      } else if (response.user.role === UserRole.Admin) {
+        router.push('/admin/home');
       } else {
         router.push('/student/home');
       }
@@ -57,6 +59,8 @@ export default function LoginPage() {
         router.push('/student/home');
       } else if (response.user.role === UserRole.Teacher) {
         router.push('/teacher/home');
+      } else if (response.user.role === UserRole.Admin) {
+        router.push('/admin/home');
       } else {
         router.push('/student/home');
       }

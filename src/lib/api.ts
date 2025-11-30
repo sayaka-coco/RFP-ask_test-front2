@@ -48,4 +48,59 @@ export const authAPI = {
   },
 };
 
+// Admin API
+export const adminAPI = {
+  // Create user with email/password
+  createUserWithEmail: async (userData: {
+    email: string;
+    password: string;
+    name: string;
+    role: number;
+    class_name?: string;
+  }): Promise<User> => {
+    const response = await api.post<User>('/admin/users/email', userData);
+    return response.data;
+  },
+
+  // Create user for Google OAuth
+  createUserWithGoogle: async (userData: {
+    email: string;
+    name: string;
+    role: number;
+    class_name?: string;
+  }): Promise<User> => {
+    const response = await api.post<User>('/admin/users/google', userData);
+    return response.data;
+  },
+
+  // Get all users
+  getAllUsers: async (): Promise<User[]> => {
+    const response = await api.get<User[]>('/admin/users');
+    return response.data;
+  },
+
+  // Get user by ID
+  getUserById: async (userId: string): Promise<User> => {
+    const response = await api.get<User>(`/admin/users/${userId}`);
+    return response.data;
+  },
+
+  // Update user
+  updateUser: async (userId: string, userData: {
+    name?: string;
+    role?: number;
+    class_name?: string;
+    is_active?: boolean;
+  }): Promise<User> => {
+    const response = await api.put<User>(`/admin/users/${userId}`, userData);
+    return response.data;
+  },
+
+  // Delete user
+  deleteUser: async (userId: string): Promise<{ message: string }> => {
+    const response = await api.delete<{ message: string }>(`/admin/users/${userId}`);
+    return response.data;
+  },
+};
+
 export default api;

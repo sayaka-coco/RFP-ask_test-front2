@@ -1,6 +1,8 @@
 export interface User {
   id: string;
   email: string;
+  name?: string;
+  class_name?: string;
   role: number; // 0: Student, 1: Teacher, 2: Admin
   is_active: boolean;
   created_at: string;

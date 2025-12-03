@@ -6,6 +6,7 @@ import Cookies from 'js-cookie';
 import { GoogleOAuthProvider, GoogleLogin } from '@react-oauth/google';
 import { authAPI } from '@/lib/api';
 import { UserRole } from '@/types';
+import { Eye, EyeOff } from 'lucide-react';
 
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '';
 
@@ -15,6 +16,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleEmailLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,6 +51,10 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
+      if (!credentialResponse.credential) {
+        throw new Error('Google credential is missing');
+      }
+
       const response = await authAPI.googleLogin(credentialResponse.credential);
 
       // Store token in cookie
@@ -65,7 +71,12 @@ export default function LoginPage() {
         router.push('/student/home');
       }
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Googleログインに失敗しました');
+      console.error('Google login error:', err);
+      const errorMessage = err.response?.data?.detail ||
+                          err.response?.data?.message ||
+                          err.message ||
+                          'Googleログインに失敗しました';
+      setError(`Error processing Google login: ${errorMessage}`);
     } finally {
       setLoading(false);
     }
@@ -81,7 +92,7 @@ export default function LoginPage() {
         <div className="max-w-md w-full space-y-8">
           <div>
             <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-              HugHigh ログイン
+              ASK ログイン
             </h2>
             <p className="mt-2 text-center text-sm text-gray-600">
               生徒・先生用ログインシステム
@@ -113,22 +124,35 @@ export default function LoginPage() {
                   disabled={loading}
                 />
               </div>
-              <div>
+              <div className="relative">
                 <label htmlFor="password" className="sr-only">
                   パスワード
                 </label>
                 <input
                   id="password"
                   name="password"
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   autoComplete="current-password"
                   required
-                  className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
+                  className="appearance-none rounded-none relative block w-full px-3 py-2 pr-10 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
                   placeholder="パスワード"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   disabled={loading}
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700 focus:outline-none disabled:opacity-50"
+                  disabled={loading}
+                  title={showPassword ? 'パスワードを非表示' : 'パスワードを表示'}
+                >
+                  {showPassword ? (
+                    <EyeOff size={20} />
+                  ) : (
+                    <Eye size={20} />
+                  )}
+                </button>
               </div>
             </div>
 
@@ -164,13 +188,6 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <div className="mt-6 bg-blue-50 border border-blue-200 rounded-md p-4">
-            <p className="text-sm font-semibold text-blue-800 mb-2">テストアカウント:</p>
-            <div className="text-xs text-blue-700 space-y-1">
-              <p><strong>生徒:</strong> student1@example.com / password123</p>
-              <p><strong>先生:</strong> teacher1@example.com / password123</p>
-            </div>
-          </div>
         </div>
       </div>
     </GoogleOAuthProvider>

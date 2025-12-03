@@ -92,7 +92,7 @@ export default function AdminHomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16">
             <div className="flex items-center">
-              <h1 className="text-xl font-bold text-gray-900">HugHigh - 管理者ダッシュボード</h1>
+              <h1 className="text-xl font-bold text-gray-900">ASK - 管理者ダッシュボード</h1>
             </div>
             <div className="flex items-center">
               <button
@@ -111,7 +111,7 @@ export default function AdminHomePage() {
           <div className="bg-white shadow overflow-hidden sm:rounded-lg">
             <div className="px-4 py-5 sm:px-6 bg-purple-50">
               <h3 className="text-lg leading-6 font-medium text-gray-900">
-                ようこそ、{user?.email}さん（管理者）
+                ようこそ、{user?.name || user?.email}さん（管理者）
               </h3>
               <p className="mt-1 max-w-2xl text-sm text-gray-500">
                 管理者用ダッシュボードにログインしました
@@ -119,12 +119,6 @@ export default function AdminHomePage() {
             </div>
             <div className="border-t border-gray-200">
               <dl>
-                <div className="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-                  <dt className="text-sm font-medium text-gray-500">ユーザーID</dt>
-                  <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-                    {user?.id}
-                  </dd>
-                </div>
                 <div className="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
                   <dt className="text-sm font-medium text-gray-500">メールアドレス</dt>
                   <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
@@ -149,12 +143,6 @@ export default function AdminHomePage() {
                         無効
                       </span>
                     )}
-                  </dd>
-                </div>
-                <div className="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-                  <dt className="text-sm font-medium text-gray-500">作成日時</dt>
-                  <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-                    {user?.created_at && new Date(user.created_at).toLocaleString('ja-JP')}
                   </dd>
                 </div>
               </dl>
@@ -211,20 +199,6 @@ export default function AdminHomePage() {
               管理者権限は強力な権限です。不正な操作を行わないよう十分注意してください。
               すべての操作は監査ログに記録されます。
             </p>
-          </div>
-
-          <div className="mt-6 bg-green-50 border border-green-200 rounded-md p-6">
-            <h4 className="text-lg font-semibold text-green-900 mb-2">✅ 実装済み機能</h4>
-            <ul className="text-sm text-green-700 space-y-1">
-              <li>✓ メール/パスワード認証でのユーザー追加</li>
-              <li>✓ Google認証用ユーザーの追加</li>
-              <li>✓ 氏名とクラス情報の登録</li>
-              <li>✓ ロール（生徒/教員/管理者）の設定</li>
-              <li>✓ ユーザー一覧表示（全ユーザー情報表示）</li>
-              <li>✓ ユーザー情報の編集（名前、ロール、クラス、ステータス）</li>
-              <li>✓ ユーザー削除機能</li>
-              <li>✓ すべての操作の監査ログ記録</li>
-            </ul>
           </div>
         </div>
       </main>

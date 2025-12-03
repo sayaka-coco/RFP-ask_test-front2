@@ -89,7 +89,7 @@ export default function TeacherHomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16">
             <div className="flex items-center">
-              <h1 className="text-xl font-bold text-gray-900">HugHigh - 先生ダッシュボード</h1>
+              <h1 className="text-xl font-bold text-gray-900">ASK - 先生ダッシュボード</h1>
             </div>
             <div className="flex items-center">
               <button
@@ -108,7 +108,7 @@ export default function TeacherHomePage() {
           <div className="bg-white shadow overflow-hidden sm:rounded-lg">
             <div className="px-4 py-5 sm:px-6 bg-blue-50">
               <h3 className="text-lg leading-6 font-medium text-gray-900">
-                ようこそ、{user?.email}さん
+                ようこそ、{user?.name || user?.email}さん
               </h3>
               <p className="mt-1 max-w-2xl text-sm text-gray-500">
                 先生用ダッシュボードにログインしました
@@ -116,12 +116,6 @@ export default function TeacherHomePage() {
             </div>
             <div className="border-t border-gray-200">
               <dl>
-                <div className="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-                  <dt className="text-sm font-medium text-gray-500">ユーザーID</dt>
-                  <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-                    {user?.id}
-                  </dd>
-                </div>
                 <div className="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
                   <dt className="text-sm font-medium text-gray-500">メールアドレス</dt>
                   <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
@@ -148,27 +142,8 @@ export default function TeacherHomePage() {
                     )}
                   </dd>
                 </div>
-                <div className="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-                  <dt className="text-sm font-medium text-gray-500">作成日時</dt>
-                  <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-                    {user?.created_at && new Date(user.created_at).toLocaleString('ja-JP')}
-                  </dd>
-                </div>
               </dl>
             </div>
-          </div>
-
-          <div className="mt-6 bg-purple-50 border border-purple-200 rounded-md p-6">
-            <h4 className="text-lg font-semibold text-purple-900 mb-2">先生用機能</h4>
-            <p className="text-sm text-purple-700 mb-4">
-              このページは先生専用のダッシュボードです。今後、以下の機能が追加される予定です:
-            </p>
-            <ul className="list-disc list-inside text-sm text-purple-700 space-y-1">
-              <li>生徒の評価管理</li>
-              <li>学習進捗の確認</li>
-              <li>生徒データの閲覧（権限制御あり）</li>
-              <li>レポート作成</li>
-            </ul>
           </div>
 
           <div className="mt-6 bg-green-50 border border-green-200 rounded-md p-6">
